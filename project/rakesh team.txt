@@ -1,0 +1,64 @@
+# PulseGuard AI – Intelligent Blood Pressure Prediction System
+
+## Overview
+PulseGuard AI is a smart healthcare web application that predicts a patient's blood pressure using health parameters such as age, heart rate, and stress level. The system also provides AI-powered health advice using the Groq LLaMA model.
+
+## Features
+- Blood Pressure Prediction
+- AI Generated Health Advice
+- Interactive Streamlit UI
+- Fast inference using Groq LLM
+- Simple Machine Learning model
+
+## Technologies Used
+- Python
+- Streamlit
+- Scikit-Learn
+- Groq API
+- LLaMA 3.3 70B Model
+
+## System Workflow
+1. User enters health parameters
+2. ML model predicts blood pressure
+3. Result classification displayed
+4. Groq LLM generates lifestyle advice
+
+## Run the Application
+
+Install dependencies
+
+pip install -r requirements.txt
+
+Run the app
+
+streamlit run app.py
+
+## Future Improvements
+- Real medical datasets
+- IoT wearable integration
+- Doctor dashboard
+- BP history tracking
+
+
+
+
+
+from groq import Groq
+
+client = Groq(api_key="YOUR_GROQ_API_KEY")
+
+def health_advice(bp_value):
+
+    prompt = f"""
+    Patient blood pressure prediction is {bp_value}.
+    Give short medical lifestyle advice.
+    """
+
+    chat = client.chat.completions.create(
+        model="llama-3.3-70b-versatile",
+        messages=[
+            {"role":"user","content":prompt}
+        ]
+    )
+
+    return chat.choices[0].message.content
